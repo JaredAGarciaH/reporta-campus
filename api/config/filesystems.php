@@ -16,6 +16,13 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    | Disco donde se guardan las fotos de los reportes. En local es "public"
+    | y en la nube se puede cambiar a "s3" solo con la variable REPORTS_DISK.
+    */
+
+    'reports_disk' => env('REPORTS_DISK', 'public'),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
@@ -33,7 +40,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // apagado: no servimos archivos privados y esa ruta chocaba con /storage de las fotos
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

@@ -61,8 +61,18 @@ Todas las rutas van con el prefijo `/api` y responden en JSON. Manda siempre el 
 | POST | `/api/login` | No | Inicia sesión y devuelve `user` y `token` |
 | POST | `/api/logout` | Sí | Cierra la sesión (borra el token actual) |
 | GET | `/api/me` | Sí | Devuelve el usuario que tiene la sesión |
+| GET | `/api/reports` | Sí | Lista los reportes, los más nuevos primero, de 15 en 15 |
+| POST | `/api/reports` | Sí | Crea un reporte (form-data, la foto es opcional) |
+| GET | `/api/reports/{id}` | Sí | Detalle de un reporte con sus comentarios |
+| DELETE | `/api/reports/{id}` | Sí | Borra un reporte y su foto (solo el autor o un admin) |
 
 El token se manda en el header `Authorization: Bearer <token>`.
+
+**Filtros de `GET /api/reports`** (opcionales y se pueden combinar): `?status=pendiente|en_proceso|resuelto`, `?category_id=1`, `?mine=1` (solo tus reportes) y `?page=2` para la siguiente página.
+
+**Crear un reporte** (`multipart/form-data`): `title`, `description`, `category_id`, `location` (opcional) y `photo` (opcional, imagen de máximo 5 MB). El reporte siempre empieza como `pendiente`.
+
+**Fotos:** se guardan en el disco que diga la variable `REPORTS_DISK` del `.env`. En local es `public` (carpeta `api/storage/app/public/reports`) y en la nube se puede cambiar a `s3` sin tocar el código. Si la foto no se ve, corre `docker compose exec myapp php artisan storage:link`.
 
 Usuarios de prueba (se crean con `docker compose exec myapp php artisan migrate:fresh --seed`):
 
