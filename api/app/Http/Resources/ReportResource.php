@@ -29,16 +29,10 @@ class ReportResource extends JsonResource
                 : null,
             'comments_count' => $this->comments_count ?? $this->comments()->count(),
             'created_at' => $this->created_at,
+            // para que la app sepa si mostrar el boton de borrar
+            'can_delete' => (bool) $request->user()?->can('delete', $this->resource),
             // los comentarios solo salen en el detalle
-            'comments' => $this->whenLoaded('comments', fn () => $this->comments->map(fn ($comment) => [
-                'id' => $comment->id,
-                'body' => $comment->body,
-                'user' => [
-                    'id' => $comment->user->id,
-                    'name' => $comment->user->name,
-                ],
-                'created_at' => $comment->created_at,
-            ])),
+            'comments' => CommentResource::collection($this->whenLoaded('comments')),
         ];
     }
 }

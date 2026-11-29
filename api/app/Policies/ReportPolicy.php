@@ -12,4 +12,10 @@ class ReportPolicy
     {
         return $user->id === $report->user_id || $user->isAdmin();
     }
+
+    // solo un admin puede cambiar el estado
+    public function updateStatus(User $user, Report $report): bool
+    {
+        return $user->isAdmin();
+    }
 }

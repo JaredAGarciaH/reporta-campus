@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReportRequest;
+use App\Http\Requests\UpdateReportStatusRequest;
 use App\Http\Resources\ReportResource;
 use App\Models\Report;
 use Illuminate\Http\Request;
@@ -69,7 +70,22 @@ class ReportController extends Controller
 
     public function show(Report $report)
     {
-        $report->load(['category', 'user', 'comments.user'])->loadCount('comments');
+        $report->load([
+            'category',
+            'user',
+            'comments' => fn ($q) => $q->with('user')->oldest()->oldest('id'),
+        ])->loadCount('comments');
+
+        return new ReportResource($report);
+    }
+
+    public function updateStatus(UpdateReportStatusRequest $request, Report $report)
+    {
+        Gate::authorize('updateStatus', $report);
+
+        $report->update(['status' => $request->status]);
+
+        $report->load(['category', 'user'])->loadCount('comments');
 
         return new ReportResource($report);
     }
