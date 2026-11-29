@@ -1,0 +1,17 @@
+# API Laravel
+api/.env
+api/vendor/
+api/node_modules/
+# Metadatos que genera la imagen de Bitnami (no son parte de Laravel)
+api/.spdx-laravel.*
+
+# Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db

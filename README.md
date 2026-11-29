@@ -1,0 +1,52 @@
+# ReportaCampus
+
+ReportaCampus es una aplicación para que la comunidad del campus reporte problemas (instalaciones dañadas, fallas, limpieza, etc.) y les dé seguimiento.
+
+Tecnologías:
+
+- **Backend**: API REST hecha con Laravel 12.
+- **App móvil**: Android con Kotlin y Jetpack Compose.
+- **Nube**: despliegue en AWS.
+
+## Estructura de carpetas
+
+```
+reporta-campus/
+├── api/                 # API Laravel 12 (backend)
+├── android/             # App Android (Kotlin + Jetpack Compose)
+├── docker-compose.yml   # Levanta la API y la base de datos MariaDB en local
+└── README.md
+```
+
+## Cómo arrancar la API en local
+
+Necesitas tener **Docker Desktop** instalado y encendido.
+
+1. Levanta los contenedores (la primera vez tarda unos minutos porque descarga las imágenes e instala Laravel):
+
+   ```bash
+   docker compose up -d
+   ```
+
+2. Abre http://localhost:8000 en el navegador. Debe aparecer la página de bienvenida de Laravel.
+
+3. Para correr comandos de Laravel (artisan) dentro del contenedor:
+
+   ```bash
+   docker compose exec myapp php artisan migrate
+   docker compose exec myapp php artisan route:list
+   ```
+
+4. Para ver los logs si algo no arranca:
+
+   ```bash
+   docker compose logs myapp
+   ```
+
+5. Para apagar todo:
+
+   ```bash
+   docker compose down
+   ```
+
+La base de datos es MariaDB (compatible con MySQL): base `bitnami_myapp`, usuario `bn_myapp`, sin contraseña (solo para desarrollo local). Desde tu PC (por ejemplo con HeidiSQL o DBeaver) se conecta en `localhost:3307`; usamos el 3307 para no chocar con un MySQL/XAMPP que ya use el 3306. Dentro de Docker, Laravel se conecta a `mariadb:3306`.

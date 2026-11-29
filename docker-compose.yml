@@ -1,0 +1,33 @@
+services:
+  mariadb:
+    image: docker.io/bitnami/mariadb:latest
+    ports:
+      - '3307:3306'  # 3307 en tu PC (el 3306 lo usa tu MySQL local), 3306 dentro de Docker
+    environment:
+      # Solo para desarrollo local: permite usuario sin contraseña
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MARIADB_USER=bn_myapp
+      - MARIADB_DATABASE=bitnami_myapp
+    volumes:
+      - 'mariadb_data:/bitnami/mariadb'
+
+  myapp:
+    image: docker.io/bitnamilegacy/laravel:12.3.1
+    ports:
+      - '8000:8000'
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_DATABASE=bitnami_myapp
+      - DB_USERNAME=bn_myapp
+      - DB_PASSWORD=
+      - SESSION_DRIVER=database
+    volumes:
+      - './api:/app'
+    depends_on:
+      - mariadb
+
+volumes:
+  mariadb_data:
+    driver: local
