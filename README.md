@@ -50,3 +50,23 @@ Necesitas tener **Docker Desktop** instalado y encendido.
    ```
 
 La base de datos es MariaDB (compatible con MySQL): base `bitnami_myapp`, usuario `bn_myapp`, sin contraseña (solo para desarrollo local). Desde tu PC (por ejemplo con HeidiSQL o DBeaver) se conecta en `localhost:3307`; usamos el 3307 para no chocar con un MySQL/XAMPP que ya use el 3306. Dentro de Docker, Laravel se conecta a `mariadb:3306`.
+
+## API
+
+Todas las rutas van con el prefijo `/api` y responden en JSON. Manda siempre el header `Accept: application/json`.
+
+| Método | Ruta | Necesita token | Qué hace |
+|---|---|---|---|
+| POST | `/api/register` | No | Crea una cuenta de alumno y devuelve `user` y `token` |
+| POST | `/api/login` | No | Inicia sesión y devuelve `user` y `token` |
+| POST | `/api/logout` | Sí | Cierra la sesión (borra el token actual) |
+| GET | `/api/me` | Sí | Devuelve el usuario que tiene la sesión |
+
+El token se manda en el header `Authorization: Bearer <token>`.
+
+Usuarios de prueba (se crean con `docker compose exec myapp php artisan migrate:fresh --seed`):
+
+- Admin: `admin@reportacampus.test` / `password`
+- Alumno: `alumno@reportacampus.test` / `password`
+
+En `docs/postman/` está la colección de Postman con estas peticiones. Al hacer Login o Register el token se guarda solo en la variable `{{token}}`.
