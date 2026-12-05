@@ -7,7 +7,9 @@ api/.spdx-laravel.*
 
 # Android Studio
 .gradle/
+.kotlin/
 build/
+captures/
 local.properties
 .idea/
 *.iml

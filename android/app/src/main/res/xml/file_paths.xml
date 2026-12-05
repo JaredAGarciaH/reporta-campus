@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- las fotos de la camara se guardan en cache/fotos -->
+    <cache-path name="fotos" path="fotos/" />
+</paths>
